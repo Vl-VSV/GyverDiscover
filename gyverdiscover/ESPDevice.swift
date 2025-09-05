@@ -25,3 +25,9 @@ struct ESPDevice: Codable, Identifiable {
 		self.ip = ip
 	}
 }
+
+extension ESPDevice {
+	var link: URL? {
+		URL(string: "http://\(ip)/")
+	}
+}

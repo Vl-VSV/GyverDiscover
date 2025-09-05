@@ -11,6 +11,10 @@ final class MainCoordinator: ObservableObject {
 	@Published var status: SearchStatus = .initial
 	@Published var devices: [ESPDevice] = []
 
+	@Published var selectedDevice: ESPDevice?
+
+	@Published var showAboutView = false
+
 	private let searcher: ESPSearcher
 	private let cacher: ESPCacher
 
@@ -40,7 +44,7 @@ final class MainCoordinator: ObservableObject {
 	}
 
 	func onDeviceTap(_ device: ESPDevice) {
-		
+		selectedDevice = device
 	}
 
 	private func loadCachedDevices() {

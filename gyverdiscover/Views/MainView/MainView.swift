@@ -23,6 +23,20 @@ struct MainView: View {
 		.overlay(alignment: .bottom) {
 			searchButton
 		}
+		.toolbar {
+			ToolbarItem {
+				aboutApp
+			}
+		}
+		.fullScreenCover(item: $coordinator.selectedDevice) { device in
+			if let link = device.link {
+				SafariWebView(url: link)
+					.ignoresSafeArea()
+			}
+		}
+		.sheet(isPresented: $coordinator.showAboutView) {
+			AboutView()
+		}
  	}
 
 	private var searchButton: some View {
@@ -112,7 +126,7 @@ struct MainView: View {
 
 	private var aboutApp: some View {
 		Button {
-//			viewModel.showAboutView.toggle()
+			coordinator.showAboutView.toggle()
 		} label: {
 			Label("О программе", systemImage: "info.circle")
 		}
@@ -121,5 +135,7 @@ struct MainView: View {
 }
 
 #Preview {
-	MainView()
+	NavigationView {
+		MainView()
+	}
 }
