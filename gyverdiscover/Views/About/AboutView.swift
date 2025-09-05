@@ -20,59 +20,55 @@ struct AboutView: View {
 
 			Spacer()
 
-			linksSection
-
 			appDetails
 		}
-		.padding()
+		.padding(.horizontal, 24)
+		.padding(.top, 24)
+		.padding(.bottom, 12)
 		.background(Color(.systemBackground))
 	}
 
 	private var capsule: some View {
 		Capsule()
 			.fill(Color(.systemGray))
-			.frame(width: 48, height: 4)
+			.frame(width: 48, height: 6)
+			.padding(.bottom, 8)
 	}
 
 	private var logo: some View {
 		Image(systemName: "magnifyingglass")
 			.resizable()
 			.scaledToFit()
-			.frame(width: 72, height: 72)
-			.foregroundColor(.blue)
-			.shadow(radius: 6)
-			.padding(.top, 48)
+			.frame(width: 80, height: 80)
+			.foregroundColor(.accentColor)
+			.shadow(color: Color.accentColor.opacity(0.4), radius: 10, x: 0, y: 4)
+			.padding(.bottom, 4)
 	}
 
 	private var titleSection: some View {
-		VStack(spacing: 6) {
-			Text("gyverdiscover")
-				.font(.largeTitle).fontWeight(.heavy)
+		VStack(spacing: 4) {
+			Text("GyverDiscover")
+				.font(.system(size: 34, weight: .bold, design: .rounded))
 				.foregroundColor(.primary)
-			Text("Локальный поиск и управление")
-				.font(.headline).foregroundColor(.secondary)
+
+			Text("Поиск ESP8266/ESP32 устройств в локальной сети")
+				.font(.subheadline)
+				.foregroundColor(.secondary)
+				.multilineTextAlignment(.center)
+				.padding(.horizontal, 12)
 		}
-		.padding(.bottom, 8)
 	}
 
 	private var infoSection: some View {
-		VStack(alignment: .leading, spacing: 10) {
-			Text("Приложение автоматически находит и позволяет управлять устройствами ESP32/ESP8266 в локальной Wi-Fi сети. \n\nПоддерживаются библиотеки [Settings](https://github.com/GyverLibs/Settings) и [GyverHub](https://github.com/GyverLibs/GyverHub).")
+		VStack(alignment: .leading, spacing: 12) {
+			Text("Приложение позволяет автоматически находить устройства ESP8266 и ESP32 с библиотекой GyverDiscover через UDP-broadcast запрос в локальной сети.")
 		}
 		.font(.body)
+		.foregroundColor(.primary)
 		.padding()
-//		.background(.thinMaterial)
-		.cornerRadius(14)
-		.shadow(radius: 1)
-	}
-
-	private var linksSection: some View {
-		HStack(spacing: 20) {
-			Link("GitHub: Settings", destination: URL(string: "https://github.com/GyverLibs/Settings")!)
-			Link("GitHub: GyverHub", destination: URL(string: "https://github.com/GyverLibs/GyverHub")!)
-		}
-		.font(.footnote)
-		.padding(.vertical)
+		.background(Color(.secondarySystemBackground))
+		.cornerRadius(16)
+		.shadow(color: Color.black.opacity(0.05), radius: 8, x: 0, y: 4)
 	}
 
 	private var appDetails: some View {
@@ -81,9 +77,9 @@ struct AboutView: View {
 			Text("© 2025 Vlad V.")
 				.foregroundColor(.secondary)
 		}
-		.font(.caption)
+		.font(.footnote)
 		.multilineTextAlignment(.center)
-		.padding(.bottom, 12)
+		.padding(.top, 12)
 	}
 }
 
