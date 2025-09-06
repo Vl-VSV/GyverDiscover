@@ -17,13 +17,16 @@ final class MainCoordinator: ObservableObject {
 
 	private let searcher: ESPSearcher
 	private let cacher: ESPCacher
+	private let iconProvider: IconProvider
 
 	init(
 		searcher: ESPSearcher = UDPBroadcastSearcher(),
-		cacher: ESPCacher = ESPCacherImpl()
+		cacher: ESPCacher = ESPCacherImpl(),
+		iconProvder: IconProvider = IconProviderImpl()
 	) {
 		self.searcher = searcher
 		self.cacher = cacher
+		self.iconProvider = iconProvder
 
 		loadCachedDevices()
 	}
@@ -45,6 +48,10 @@ final class MainCoordinator: ObservableObject {
 
 	func onDeviceTap(_ device: ESPDevice) {
 		selectedDevice = device
+	}
+
+	func getDeviceIcon(_ device: ESPDevice) -> Icon? {
+		iconProvider.icon(for: device.icon)
 	}
 
 	private func loadCachedDevices() {

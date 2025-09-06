@@ -37,6 +37,14 @@ struct MainView: View {
 		.sheet(isPresented: $coordinator.showAboutView) {
 			AboutView()
 		}
+		.onAppear {
+			for family in UIFont.familyNames.sorted() {
+				print("Family: \(family)")
+				for name in UIFont.fontNames(forFamilyName: family) {
+					print("Font name: \(name)")
+				}
+			}
+		}
  	}
 
 	private var searchButton: some View {
@@ -92,11 +100,10 @@ struct MainView: View {
 			HStack(spacing: 0) {
 				ZStack {
 					Circle()
-						.fill(.green.opacity(0.2))
+						.fill(.blue.opacity(0.2))
 						.frame(width: 52, height: 52)
-					Image(systemName: "antenna.radiowaves.left.and.right")
-						.foregroundColor(.green)
-						.font(.title2)
+
+					deviceIcon(device)
 				}
 				.padding(.trailing, 14)
 
@@ -121,7 +128,19 @@ struct MainView: View {
 			.padding(.vertical, 6)
 		}
 		.buttonStyle(.plain)
-		.padding()
+		.padding(.horizontal)
+	}
+
+	@ViewBuilder
+	private func deviceIcon(_ device: ESPDevice) -> some View {
+		if let icon = coordinator.getDeviceIcon(device) {
+			Text(icon.unicodeScalar)
+				.font(icon.type.font)
+		} else {
+			Image(systemName: "antenna.radiowaves.left.and.right")
+				.foregroundColor(.blue)
+				.font(.title2)
+		}
 	}
 
 	private var aboutApp: some View {

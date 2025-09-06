@@ -10,9 +10,22 @@
 		A4F8FCB72E68A1490040E613 /* gyverdiscover.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = gyverdiscover.app; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
+/* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
+		A45E540A2E6AF3910062124B /* Exceptions for "gyverdiscover" folder in "gyverdiscover" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Info.plist,
+			);
+			target = A4F8FCB62E68A1490040E613 /* gyverdiscover */;
+		};
+/* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
+
 /* Begin PBXFileSystemSynchronizedRootGroup section */
 		A4F8FCB92E68A1490040E613 /* gyverdiscover */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				A45E540A2E6AF3910062124B /* Exceptions for "gyverdiscover" folder in "gyverdiscover" target */,
+			);
 			path = gyverdiscover;
 			sourceTree = "<group>";
 		};
@@ -94,6 +107,8 @@
 			);
 			mainGroup = A4F8FCAE2E68A1490040E613;
 			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = A4F8FCB82E68A1490040E613 /* Products */;
 			projectDirPath = "";
@@ -253,10 +268,11 @@
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_ENTITLEMENTS = gyverdiscover/gyverdiscover.entitlements;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 2;
+				CURRENT_PROJECT_VERSION = 3;
 				DEVELOPMENT_TEAM = UV4BPKP674;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = gyverdiscover/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = gyverdiscover;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.productivity";
 				INFOPLIST_KEY_NSLocalNetworkUsageDescription = "Для нахождения устройств в локальной сети";
@@ -286,10 +302,11 @@
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_ENTITLEMENTS = gyverdiscover/gyverdiscover.entitlements;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 2;
+				CURRENT_PROJECT_VERSION = 3;
 				DEVELOPMENT_TEAM = UV4BPKP674;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = gyverdiscover/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = gyverdiscover;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.productivity";
 				INFOPLIST_KEY_NSLocalNetworkUsageDescription = "Для нахождения устройств в локальной сети";
