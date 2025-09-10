@@ -32,6 +32,8 @@ final class MainCoordinator: ObservableObject {
 	}
 
 	func search() {
+		devices.removeAll()
+
 		status = .searching
 
 		Task { @MainActor in
